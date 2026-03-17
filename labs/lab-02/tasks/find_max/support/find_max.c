@@ -9,27 +9,22 @@
 void *find_max(void *arr, int n, size_t element_size,
 				int (*compare)(const void *, const void *))
 {
-	void *max_elem = arr;
+	void *max= arr[n-1], i;
+	for(i = 0; i < n-1; i++)
+	{
+		if(compare(arr[i] , max) > 0)
+			max=arr[i];
+	}
 
-	(void) n;
-	(void) element_size;
-	(void) compare;
-
-	/**
-	 * TODO: Implement function
-	 */
-
-	return max_elem;
+	return max;
 }
 
 int compare(const void *a, const void *b)
 {
-	(void) a;
-	(void) b;
-
-	/**
-	 * TODO: Implement function
-	 */
-
-	return 0x69;
+ 	int val_a = *(int *)a;
+	int val_b = *(int *)b;
+	if(val_a > val_b)
+		return 1;
+	else
+		return -1;
 }
