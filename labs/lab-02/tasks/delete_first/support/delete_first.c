@@ -8,7 +8,6 @@
 
 char *delete_first(char *s, char *pattern)
 {
-
 	char *t=strstr(s, pattern);
 	
 	if(!t)
